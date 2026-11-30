@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Attestation Policy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Attestation Policy Lab</h1>
+        <p>WebAuthn registration verifier</p>
+      </div>
+      <div class="server-state" id="server-state"><span></span> Connecting</div>
+    </header>
+
+    <div class="workspace">
+      <aside class="policy-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Enforced controls</h2>
+            <p>Choose what the server must reject.</p>
+          </div>
+          <button class="quiet" id="toggle-all" type="button">Disable all</button>
+        </div>
+
+        <div class="presets" role="group" aria-label="Policy presets">
+          <button type="button" data-preset="strict" class="selected">Strict</button>
+          <button type="button" data-preset="core">Core</button>
+          <button type="button" data-preset="permissive">Permissive</button>
+        </div>
+
+        <div class="controls" id="controls" aria-live="polite"></div>
+      </aside>
+
+      <main>
+        <section class="intro-card">
+          <div class="eyebrow">Registration ceremony</div>
+          <h2>Test the selected attestation policy</h2>
+          <p>
+            The browser requests direct attestation from an external security key.
+            No users or credentials are stored; the one-time challenge expires after five minutes.
+          </p>
+          <dl class="runtime-facts">
+            <div><dt>RP ID</dt><dd id="rp-id">—</dd></div>
+            <div><dt>Origin</dt><dd id="origin">—</dd></div>
+            <div><dt>MDS fixture</dt><dd id="mds">—</dd></div>
+          </dl>
+          <label class="ceremony-option" for="user-verification">
+            <span>
+              <strong>User verification</strong>
+              <small>Use Required to test a genuine key's PIN or biometric verification.</small>
+            </span>
+            <select id="user-verification">
+              <option value="discouraged">Discouraged · no PIN</option>
+              <option value="preferred">Preferred</option>
+              <option value="required">Required · PIN / biometric</option>
+            </select>
+          </label>
+          <button class="primary" id="register" type="button">
+            Run registration test
+          </button>
+          <p class="hint">Select USB / external security key when the browser prompts.</p>
+        </section>
+
+        <section class="result-card hidden" id="result" aria-live="polite">
+          <div class="result-summary">
+            <div>
+              <div class="eyebrow">Verification result</div>
+              <h2 id="result-title">Waiting</h2>
+              <p id="result-description"></p>
+            </div>
+            <div class="result-mark" id="result-mark"></div>
+          </div>
+
+          <div class="observed" id="observed"></div>
+
+          <h3>Browser ceremony</h3>
+          <div class="check-list" id="base-checks"></div>
+
+          <h3>Attestation policy</h3>
+          <div class="check-list" id="policy-checks"></div>
+        </section>
+
+        <section class="error-card hidden" id="error" aria-live="assertive">
+          <h2>Test could not complete</h2>
+          <p id="error-message"></p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "fido2-attestation-test-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight WebAuthn attestation policy test site",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cbor-x": "1.6.0"
+  }
+}
